@@ -1736,10 +1736,6 @@
                 <button class="modal-close" id="btn-close-analysis-modal" aria-label="关闭">&times;</button>
             </div>
             
-            <div style="font-size: 14px; color: var(--text-dark); margin-bottom: 24px; text-align: center;">
-                当前题目尚未关联章节，是否需要关联？
-            </div>
-
             <div style="margin-bottom: 20px;">
                 <div style="display: flex; align-items: center; margin-bottom: 16px;">
                     <span style="width: 80px; font-size: 14px; color: var(--text-secondary);"><span style="color: var(--error-red); margin-right: 4px; font-family: SimSun, sans-serif;">*</span>匹配学生</span>
@@ -1750,56 +1746,17 @@
                         </svg>
                     </div>
                 </div>
-                <div style="display: flex; align-items: center; margin-bottom: 16px;">
-                    <span style="width: 80px; font-size: 14px; color: var(--text-secondary);">学科</span>
-                    <select id="analysis-subject" style="flex: 1; height: 36px; border: 1px solid var(--border-color); border-radius: 4px; padding: 0 12px; font-size: 14px; color: var(--text-dark); outline: none;">
-                        <option value="">请选择学科</option>
-                        <option value="math">数学</option>
-                        <option value="chinese">语文</option>
-                        <option value="english">英语</option>
+                <div style="display: flex; align-items: center;">
+                    <span style="width: 80px; font-size: 14px; color: var(--text-secondary);">学期</span>
+                    <select id="analysis-semester" style="flex: 1; height: 36px; border: 1px solid var(--border-color); border-radius: 4px; padding: 0 12px; font-size: 14px; color: var(--text-dark); outline: none; background: #fff;">
+                        <!-- 动态生成 -->
                     </select>
-                </div>
-                <div style="display: flex; align-items: center; margin-bottom: 16px;">
-                    <span style="width: 80px; font-size: 14px; color: var(--text-secondary);">教材版本</span>
-                    <select id="analysis-version" style="flex: 1; height: 36px; border: 1px solid var(--border-color); border-radius: 4px; padding: 0 12px; font-size: 14px; color: var(--text-dark); outline: none;">
-                        <option value="">请选择教材版本</option>
-                        <option value="pep">人教版</option>
-                        <option value="bnu">北师大版</option>
-                        <option value="sj">苏教版</option>
-                    </select>
-                </div>
-                <div style="display: flex; align-items: center; margin-bottom: 16px;">
-                    <span style="width: 80px; font-size: 14px; color: var(--text-secondary);">年级</span>
-                    <select id="analysis-grade" style="flex: 1; height: 36px; border: 1px solid var(--border-color); border-radius: 4px; padding: 0 12px; font-size: 14px; color: var(--text-dark); outline: none;">
-                        <option value="">请选择年级</option>
-                        <option value="1">一年级</option>
-                        <option value="2">二年级</option>
-                        <option value="3">三年级</option>
-                        <option value="4">四年级</option>
-                        <option value="5">五年级</option>
-                        <option value="6">六年级</option>
-                    </select>
-                </div>
-                <div style="display: flex; align-items: center; position: relative;">
-                    <span style="width: 80px; font-size: 14px; color: var(--text-secondary);">课程节点</span>
-                    <div id="analysis-node-trigger" style="flex: 1; height: 36px; border: 1px solid var(--border-color); border-radius: 4px; padding: 0 12px; font-size: 14px; color: var(--text-secondary); background: #f5f5f5; cursor: not-allowed; display: flex; align-items: center; justify-content: space-between; user-select: none;">
-                        <span id="analysis-node-selected-text">请先选择学科/版本/年级</span>
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="6 9 12 15 18 9"></polyline>
-                        </svg>
-                    </div>
-                    <div id="analysis-node-dropdown" style="display: none; position: absolute; top: 100%; left: 80px; right: 0; margin-top: 4px; background: #fff; border: 1px solid var(--border-color); border-radius: 4px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); max-height: 240px; overflow-y: auto; z-index: 1000;">
-                        <!-- 动态填充级联菜单内容 -->
-                    </div>
                 </div>
             </div>
 
-            <div class="modal-footer" style="display: flex; justify-content: space-between; padding-top: 16px; border-top: 1px solid var(--border-color);">
-                <button class="btn btn-secondary" id="btn-skip-analysis-modal" style="color: var(--primary-blue); border-color: var(--primary-blue);">无法匹配章节，直接纳入</button>
-                <div style="display: flex; gap: 12px;">
-                    <button class="btn btn-secondary" id="btn-cancel-analysis-modal">取消</button>
-                    <button class="btn btn-primary" id="btn-confirm-analysis-modal">确定</button>
-                </div>
+            <div class="modal-footer" style="display: flex; justify-content: flex-end; gap: 12px; padding-top: 16px; border-top: 1px solid var(--border-color);">
+                <button class="btn btn-secondary" id="btn-cancel-analysis-modal">取消</button>
+                <button class="btn btn-primary" id="btn-confirm-analysis-modal">确定</button>
             </div>
         </div>
     </div>
@@ -4327,190 +4284,9 @@
             var btnCancelAnalysisModal = document.getElementById('btn-cancel-analysis-modal');
             var btnConfirmAnalysisModal = document.getElementById('btn-confirm-analysis-modal');
 
-            var analysisSubject = document.getElementById('analysis-subject');
-            var analysisVersion = document.getElementById('analysis-version');
-            var analysisGrade = document.getElementById('analysis-grade');
-            var analysisChapter = document.getElementById('analysis-chapter');
-            var analysisNode = document.getElementById('analysis-node');
-
             var dataAnalysisProgressContainer = document.getElementById('data-analysis-progress-container');
             var dataAnalysisProgressText = document.getElementById('data-analysis-progress-text');
             var dataAnalysisProgressBar = document.getElementById('data-analysis-progress-bar');
-
-            // 模拟课程数据结构
-            var mockCourseData = {
-                chapters: [
-                    {
-                        id: 'c1',
-                        name: '第一单元 混合运算',
-                        nodes: [
-                            { id: 'n1-1', name: '1. 小熊购物' },
-                            { id: 'n1-2', name: '2. 买文具' },
-                            { id: 'n1-3', name: '3. 过河' },
-                            { id: 'n1-4', name: '练习一' }
-                        ]
-                    },
-                    {
-                        id: 'c2',
-                        name: '第二单元 观察物体',
-                        nodes: [
-                            { id: 'n2-1', name: '1. 看一看(一)' },
-                            { id: 'n2-2', name: '2. 看一看(二)' }
-                        ]
-                    },
-                    {
-                        id: 'c3',
-                        name: '第三单元 加与减',
-                        nodes: [
-                            { id: 'n3-1', name: '1. 捐书活动' },
-                            { id: 'n3-2', name: '2. 运白菜' },
-                            { id: 'n3-3', name: '3. 节余多少钱' },
-                            { id: 'n3-4', name: '4. 里程表(一)' },
-                            { id: 'n3-5', name: '5. 里程表(二)' },
-                            { id: 'n3-6', name: '练习二' }
-                        ]
-                    }
-                ]
-            };
-
-            var analysisNodeTrigger = document.getElementById('analysis-node-trigger');
-            var analysisNodeSelectedText = document.getElementById('analysis-node-selected-text');
-            var analysisNodeDropdown = document.getElementById('analysis-node-dropdown');
-            var selectedNodeId = '';
-
-            function updateNodes() {
-                if (!analysisSubject || !analysisVersion || !analysisGrade || !analysisNodeTrigger || !analysisNodeDropdown) return;
-                
-                var subject = analysisSubject.value;
-                var version = analysisVersion.value;
-                var grade = analysisGrade.value;
-                
-                analysisNodeDropdown.innerHTML = '';
-                selectedNodeId = '';
-
-                if (subject && version && grade) {
-                    analysisNodeTrigger.style.background = '#fff';
-                    analysisNodeTrigger.style.cursor = 'pointer';
-                    analysisNodeTrigger.style.color = 'var(--text-dark)';
-                    analysisNodeSelectedText.textContent = '请选择课程节点';
-                    
-                    mockCourseData.chapters.forEach(function(chapter) {
-                        var chapterDiv = document.createElement('div');
-                        chapterDiv.className = 'chapter-group';
-                        
-                        var chapterHeader = document.createElement('div');
-                        chapterHeader.style.padding = '8px 12px';
-                        chapterHeader.style.cursor = 'pointer';
-                        chapterHeader.style.display = 'flex';
-                        chapterHeader.style.alignItems = 'center';
-                        chapterHeader.style.justifyContent = 'space-between';
-                        chapterHeader.style.background = '#fafafa';
-                        chapterHeader.style.borderBottom = '1px solid var(--border-color)';
-                        chapterHeader.style.fontWeight = '500';
-                        chapterHeader.style.fontSize = '14px';
-                        chapterHeader.style.color = 'var(--text-dark)';
-                        
-                        var titleSpan = document.createElement('span');
-                        titleSpan.textContent = chapter.name;
-                        
-                        var arrowSvg = document.createElement('div');
-                        arrowSvg.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transition: transform 0.3s;"><polyline points="6 9 12 15 18 9"></polyline></svg>';
-                        var arrowIcon = arrowSvg.firstChild;
-                        
-                        chapterHeader.appendChild(titleSpan);
-                        chapterHeader.appendChild(arrowSvg);
-                        
-                        var nodesContainer = document.createElement('div');
-                        nodesContainer.style.display = 'none'; // 默认折叠
-                        nodesContainer.style.borderBottom = '1px solid var(--border-color)';
-                        
-                        chapterHeader.addEventListener('click', function(e) {
-                            e.stopPropagation();
-                            var isExpanded = nodesContainer.style.display === 'block';
-                            nodesContainer.style.display = isExpanded ? 'none' : 'block';
-                            arrowIcon.style.transform = isExpanded ? 'rotate(0deg)' : 'rotate(180deg)';
-                        });
-                        
-                        chapter.nodes.forEach(function(node) {
-                            var nodeItem = document.createElement('div');
-                            nodeItem.style.padding = '8px 12px 8px 32px';
-                            nodeItem.style.cursor = 'pointer';
-                            nodeItem.style.fontSize = '13px';
-                            nodeItem.style.color = 'var(--text-secondary)';
-                            nodeItem.style.transition = 'background 0.2s, color 0.2s';
-                            nodeItem.textContent = node.name;
-                            
-                            nodeItem.addEventListener('mouseenter', function() {
-                                if (selectedNodeId !== node.id) {
-                                    nodeItem.style.background = '#f0f7ff';
-                                    nodeItem.style.color = 'var(--primary-blue)';
-                                }
-                            });
-                            nodeItem.addEventListener('mouseleave', function() {
-                                if (selectedNodeId !== node.id) {
-                                    nodeItem.style.background = 'transparent';
-                                    nodeItem.style.color = 'var(--text-secondary)';
-                                }
-                            });
-                            
-                            nodeItem.addEventListener('click', function(e) {
-                                e.stopPropagation();
-                                selectedNodeId = node.id;
-                                analysisNodeSelectedText.textContent = node.name;
-                                analysisNodeSelectedText.style.color = 'var(--text-dark)';
-                                analysisNodeDropdown.style.display = 'none';
-                                
-                                // 重置所有选中状态
-                                var allNodes = analysisNodeDropdown.querySelectorAll('.node-item');
-                                allNodes.forEach(function(n) {
-                                    n.style.background = 'transparent';
-                                    n.style.color = 'var(--text-secondary)';
-                                    n.style.fontWeight = 'normal';
-                                });
-                                
-                                // 设置当前选中状态
-                                nodeItem.style.background = '#e6f4ff';
-                                nodeItem.style.color = 'var(--primary-blue)';
-                                nodeItem.style.fontWeight = '500';
-                            });
-                            
-                            // 标记类名用于查找
-                            nodeItem.className = 'node-item';
-                            nodesContainer.appendChild(nodeItem);
-                        });
-                        
-                        chapterDiv.appendChild(chapterHeader);
-                        chapterDiv.appendChild(nodesContainer);
-                        analysisNodeDropdown.appendChild(chapterDiv);
-                    });
-                } else {
-                    analysisNodeTrigger.style.background = '#f5f5f5';
-                    analysisNodeTrigger.style.cursor = 'not-allowed';
-                    analysisNodeTrigger.style.color = 'var(--text-secondary)';
-                    analysisNodeSelectedText.textContent = '请先选择学科/版本/年级';
-                }
-            }
-
-            if (analysisNodeTrigger) {
-                analysisNodeTrigger.addEventListener('click', function(e) {
-                    e.stopPropagation();
-                    if (analysisNodeTrigger.style.cursor === 'not-allowed') return;
-                    var isDropdownVisible = analysisNodeDropdown.style.display === 'block';
-                    analysisNodeDropdown.style.display = isDropdownVisible ? 'none' : 'block';
-                });
-            }
-
-            document.addEventListener('click', function(e) {
-                if (analysisNodeDropdown && analysisNodeTrigger) {
-                    if (!analysisNodeDropdown.contains(e.target) && !analysisNodeTrigger.contains(e.target)) {
-                        analysisNodeDropdown.style.display = 'none';
-                    }
-                }
-            });
-
-            if (analysisSubject) analysisSubject.addEventListener('change', updateNodes);
-            if (analysisVersion) analysisVersion.addEventListener('change', updateNodes);
-            if (analysisGrade) analysisGrade.addEventListener('change', updateNodes);
 
             var isDataAnalyzed = false;
 
@@ -4519,6 +4295,7 @@
                     showToast('当前暂无新数据需要纳入数据分析', 'info');
                     return;
                 }
+                populateSemesterOptions();
                 if (dataAnalysisModal) dataAnalysisModal.classList.add('active');
             }
 
@@ -4557,14 +4334,6 @@
             if (btnCloseAnalysisModal) btnCloseAnalysisModal.addEventListener('click', closeDataAnalysisModal);
             if (btnCancelAnalysisModal) btnCancelAnalysisModal.addEventListener('click', closeDataAnalysisModal);
             
-            var btnSkipAnalysisModal = document.getElementById('btn-skip-analysis-modal');
-            if (btnSkipAnalysisModal) {
-                btnSkipAnalysisModal.addEventListener('click', function() {
-                    closeDataAnalysisModal();
-                    startDataAnalysisProgress();
-                });
-            }
-            
             if (btnConfirmAnalysisModal) {
                 btnConfirmAnalysisModal.addEventListener('click', function() {
                     var studentText = document.getElementById('student-match-selected-text');
@@ -4588,6 +4357,18 @@
             var studentMatchSelectedText = document.getElementById('student-match-selected-text');
 
             var selectedStudent = null;
+
+            // 学期选项：每次打开弹窗随机抽取一个年级，显示该年级上下两个学期
+            function populateSemesterOptions() {
+                var semesterSelect = document.getElementById('analysis-semester');
+                if (!semesterSelect) return;
+                var grades = ['一', '二', '三', '四', '五', '六'];
+                var randGrade = grades[Math.floor(Math.random() * grades.length)];
+                semesterSelect.innerHTML =
+                    '<option value="' + randGrade + '-1">' + randGrade + '年级上</option>' +
+                    '<option value="' + randGrade + '-2">' + randGrade + '年级下</option>';
+                semesterSelect.value = randGrade + '-1';
+            }
 
             // 模拟学生数据
             var mockStudentData = {
