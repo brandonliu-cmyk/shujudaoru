@@ -1746,19 +1746,10 @@
                         </svg>
                     </div>
                 </div>
-                <div style="display: flex; align-items: center; margin-bottom: 16px;">
-                    <span style="width: 80px; font-size: 14px; color: var(--text-secondary);">学科</span>
-                    <select id="analysis-subject" style="flex: 1; height: 36px; border: 1px solid var(--border-color); border-radius: 4px; padding: 0 12px; font-size: 14px; color: var(--text-dark); outline: none; background: #fff;">
-                        <option value="">请选择学科</option>
-                        <option value="math">数学</option>
-                        <option value="chinese">语文</option>
-                        <option value="english">英语</option>
-                    </select>
-                </div>
                 <div style="display: flex; align-items: center;">
                     <span style="width: 80px; font-size: 14px; color: var(--text-secondary);">学期</span>
                     <select id="analysis-semester" style="flex: 1; height: 36px; border: 1px solid var(--border-color); border-radius: 4px; padding: 0 12px; font-size: 14px; color: var(--text-dark); outline: none; background: #fff;">
-                        <option value="">请先选择学科</option>
+                        <!-- 动态生成 -->
                     </select>
                 </div>
             </div>
@@ -4304,8 +4295,7 @@
                     showToast('当前暂无新数据需要纳入数据分析', 'info');
                     return;
                 }
-                if (analysisSubject) analysisSubject.value = '';
-                populateSemesterOptions('');
+                populateSemesterOptions();
                 if (dataAnalysisModal) dataAnalysisModal.classList.add('active');
             }
 
@@ -4343,14 +4333,7 @@
             if (btnDataAnalysis) btnDataAnalysis.addEventListener('click', openDataAnalysisModal);
             if (btnCloseAnalysisModal) btnCloseAnalysisModal.addEventListener('click', closeDataAnalysisModal);
             if (btnCancelAnalysisModal) btnCancelAnalysisModal.addEventListener('click', closeDataAnalysisModal);
-
-            var analysisSubject = document.getElementById('analysis-subject');
-            if (analysisSubject) {
-                analysisSubject.addEventListener('change', function() {
-                    populateSemesterOptions(analysisSubject.value);
-                });
-            }
-
+            
             if (btnConfirmAnalysisModal) {
                 btnConfirmAnalysisModal.addEventListener('click', function() {
                     var studentText = document.getElementById('student-match-selected-text');
@@ -4375,15 +4358,10 @@
 
             var selectedStudent = null;
 
-            // 学期选项：根据所选学科，随机抽取一个年级，显示该年级上下两个学期
-            function populateSemesterOptions(subject) {
+            // 学期选项：每次打开弹窗随机抽取一个年级，显示该年级上下两个学期
+            function populateSemesterOptions() {
                 var semesterSelect = document.getElementById('analysis-semester');
                 if (!semesterSelect) return;
-                if (!subject) {
-                    semesterSelect.innerHTML = '<option value="">请先选择学科</option>';
-                    semesterSelect.value = '';
-                    return;
-                }
                 var grades = ['一', '二', '三', '四', '五', '六'];
                 var randGrade = grades[Math.floor(Math.random() * grades.length)];
                 semesterSelect.innerHTML =
